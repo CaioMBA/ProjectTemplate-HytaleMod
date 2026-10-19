@@ -8,6 +8,7 @@ run/
 devserver/
 # Written by the dev server into the linked data folder (see build.gradle.kts)
 src/main/resources/Settings.json
+src/main/resources/Settings.json.bak
 src/main/resources/players.json
 src/main/resources/players.json.tmp
 
