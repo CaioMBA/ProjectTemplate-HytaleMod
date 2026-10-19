@@ -24,7 +24,11 @@ A platform contains translations only, never feature logic.
 | `SettingsProvider` | `config/HytaleSettingsProvider` | `Config` + `BuilderCodec` (`Settings.json`) |
 | `ModLookup` | `mods/HytaleModLookup` | `PluginManager`, `PluginIdentifier` |
 | `Log` | `log/HytaleLog` | `HytaleLogger` |
-| `PlayerData` | `persistence/JsonPlayerDataStore` | none (JSON file in the data folder) |
+| `PlayerData` | `infrastructure/persistence/JsonPlayerDataStore` | none; `players.json` in the plugin data folder |
+| `Clock` | `infrastructure/system/SystemClock` | none |
+
+The last two are not Hytale code, but `HytalePlatform.bind` creates them because it knows the data
+folder.
 
 ### Updating Hytale
 
@@ -107,6 +111,5 @@ final class VaultUnlockedBridge {
 }
 ```
 
-Dependency: `compileOnly("net.cfh.vault:VaultUnlocked:<version>")` from
-`https://repo.codemc.io/repository/creatorfromhell/`. Check the mod's own documentation for the
-current API.
+This is a sketch only: nothing for it ships in the template. Take the dependency coordinates,
+repository and API from the economy mod's own documentation.

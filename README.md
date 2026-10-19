@@ -29,10 +29,15 @@ Hytale or a mod you integrate with changes, you fix one folder.
 ./gradlew spotlessApply          # format the code
 ```
 
-The first `runServer` may ask you to sign in to Hytale to download assets. To use the assets of your
-installed game instead, pass `-PhytaleHomeOverride=<path to Assets.zip>` (on Windows:
-`%APPDATA%\Hytale\install\release\package\game\latest\Assets.zip`). Join with the game client at
-`localhost`.
+First run:
+
+1. `runServer` asks you to sign in to Hytale (device code in the console) to download the server
+   assets once; they are cached in `~/.gradle/caches/hytale-assets/`. To use the assets of your
+   installed game instead, pass `-PhytaleHomeOverride=<path to Assets.zip>` (on Windows:
+   `%APPDATA%\Hytale\install\release\package\game\latest\Assets.zip`).
+2. In the server console, run `/auth login browser` so game clients can join. Credentials are saved.
+3. Join `localhost` with the game client. Run `/op add <your name>` in the console to use
+   permission-protected commands such as `/greet`.
 
 ## Layout
 

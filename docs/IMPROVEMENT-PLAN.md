@@ -1,10 +1,20 @@
 # Hytale Template Improvement Plan
 
+> This is the plan the current structure came from, kept as a record. For how the template works
+> today, read [architecture.md](architecture.md); the sections after "Status" are the original plan
+> and are not updated.
+
 ## Status (2026-10-18): implemented
 
 All six phases are done. `./gradlew build -Pstrict` passes with 38 tests, including the ArchUnit
 rules. `runServer` on Hytale 0.7.2 loads and enables `OFATech:HytaleTemplate` with no server-version
-warning.
+warning, and the welcome message and `/greet` were checked in game.
+
+Not done yet:
+
+- PlaceholderAPI integration run against the real mod (only exercised with test mod platforms).
+- Release workflow: `.github/workflows/release.yml` is commented out until the first release.
+- Unit tests for the Hytale translators (needs the server jar on the test classpath).
 
 Where the implementation differs from the plan below:
 
@@ -26,8 +36,12 @@ Where the implementation differs from the plan below:
   warnings.
 - **Component builder method:** `CommandSpec.playerOnly()` was renamed `requirePlayer()`, because it
   clashed with the record accessor.
+- **Ports:** game events reach the bus through `Platform.connect(EventPublisher)` instead of a
+  `GameEvents` port; a `Messenger` port was added; `WorldId`, `Position`, `Worlds`, `HytaleWorlds`
+  and `HytalePlayerData` were not needed. `VaultUnlocked` stays a sketch in `docs/platforms.md`.
+- **Tests:** the "container resolves" test is `ModRuntimeTest`; API lifecycle and event tests live
+  there too instead of a separate `test/api/` folder.
 
-Repo: `D:\Development\PERSONAL\ProjectTemplate-HytaleMod`
 Goal: update the template to the current Hytale toolchain (upstream
 [HytaleModding/plugin-template](https://github.com/HytaleModding/plugin-template), docs at
 [hytalemodding.dev](https://hytalemodding.dev/en/docs), server **0.7.2**) and restructure it with the

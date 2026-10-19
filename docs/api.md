@@ -34,7 +34,9 @@ events (`PlayerJoined`, `PlayerLeft`) are delivered on the same bus.
    }
    ```
 
-   Or download the jar from the GitHub Release and use `compileOnly(files("libs/HytaleTemplate-0.1.0.jar"))`.
+   Until a release is published, run `./gradlew publishToMavenLocal` in this project and use
+   `mavenLocal()` in the other mod instead of the GitHub Packages repository. Once releases exist you
+   can also download the jar and use `compileOnly(files("libs/HytaleTemplate-0.1.0.jar"))`.
 2. **Manifest.** Use `manifest_dependencies = OFATech:HytaleTemplate=>=0.1.0`, or
    `manifest_opt_dependencies` if your mod should work without it.
 3. **Code.**
@@ -68,6 +70,8 @@ events (`PlayerJoined`, `PlayerLeft`) are delivered on the same bus.
 ## Publishing
 
 `maven-publish` publishes `net.ofatech:hytaletemplate` (the plugin jar plus sources and javadoc). The
-artifact id is `mod_id` in lower case. On a `vX.Y.Z` tag, `.github/workflows/release.yml` runs
-`./gradlew publish` to GitHub Packages and attaches the jars to the GitHub Release. Set
-`github_repository` in `gradle.properties` to your `owner/repo`.
+artifact id is `mod_id` in lower case. Set `github_repository` in `gradle.properties` to your
+`owner/repo`.
+
+`.github/workflows/release.yml` is commented out for now. Once uncommented, a `vX.Y.Z` tag runs
+`./gradlew publish` to GitHub Packages and attaches the jars to a GitHub Release.

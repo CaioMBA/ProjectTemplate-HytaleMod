@@ -14,8 +14,8 @@
 
 ### Added
 - `Result` / `Error` for expected failures.
-- Public API (`TemplateApi`, `GreetingApi`, `TemplateEvents`) for other mods, published to GitHub
-  Packages and attached to releases.
+- Public API (`TemplateApi`, `GreetingApi`, `TemplateEvents`) for other mods, with `maven-publish`
+  set up for GitHub Packages (the release workflow is commented out until the first release).
 - Optional PlaceholderAPI integration (placeholders in, `%hytaletemplate_*%` out).
 - Codec-based `Settings.json`, JSON player data, greeting example feature.
 - ArchUnit architecture tests, runtime/feature tests with fakes, Spotless (palantir) formatting.

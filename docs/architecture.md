@@ -29,6 +29,50 @@ infrastructure  implementations of ports
 | `infrastructure.platforms.<mod>` | everything, `com.hypixel..`, that mod's packages |
 | `Main` | `JavaPlugin`, `ModRuntime`, `HytalePlatform` |
 
+## Package map
+
+```
+net/ofatech/hytaletemplate/
+├── Main.java                          plugin entry point (manifest "Main"), delegates to ModRuntime
+├── api/                               TemplateApi, TemplateApiProvider, GreetingApi, TemplateEvents
+├── domain/
+│   ├── result/                        Result, Error, ErrorType
+│   ├── model/                         PlayerId, PlayerInfo, Greeting, ModSettings
+│   ├── event/                         DomainEvent, CancellableEvent, Subscription,
+│   │                                  PlayerJoined, PlayerLeft, GreetingSending, GreetingSent
+│   ├── guard/                         Guard, DomainException
+│   └── ports/
+│       ├── platform/                  Platform, PortBinder, ModPlatform, CapabilityBinder, Capabilities
+│       ├── game/                      Players, Messenger, Permissions, Scheduler, PlayerData
+│       ├── command/                   CommandSpec, ArgSpec, ArgType, CommandContext, CommandSender,
+│       │                              CommandHandler, CommandRegistrar, Reply
+│       ├── event/                     EventPublisher
+│       ├── mods/                      ModLookup
+│       ├── capability/                Placeholders, Economy (offered by other mods)
+│       ├── config/                    SettingsProvider
+│       └── system/                    Clock, Log
+├── application/
+│   ├── component/                     ModCommand, ModEventHandler, FeatureModule, ModTask,
+│   │                                  TaskSchedule, ModuleContext
+│   ├── runtime/                       ModRuntime, ComponentIndex, Injector, CapabilityRegistry,
+│   │                                  TemplateApiService
+│   ├── event/                         DomainEventBus
+│   ├── greeting/                      GreetingService, GreetCommand, WelcomeOnJoin
+│   ├── placeholders/                  PlaceholdersModule
+│   └── persistence/                   PlayerDataFlushTask
+└── infrastructure/
+    ├── system/                        SystemClock
+    ├── persistence/                   JsonPlayerDataStore
+    └── platforms/
+        ├── hytale/                    HytalePlatform + command/ config/ event/ log/ mapping/ mods/
+        │                              player/ world/
+        └── placeholderapi/            PlaceholderApiPlatform, PlaceholderApiBridge,
+                                       PlaceholderApiResolver, GreetingExpansion
+```
+
+Tests mirror this under `src/test/java/...`, plus `architecture/` (ArchUnit) and `fakes/` (in-memory
+ports and `FakePlatform`).
+
 ## Rules
 
 Checked by `src/test/java/.../architecture/ArchitectureTest.java` on every `./gradlew build`. One
