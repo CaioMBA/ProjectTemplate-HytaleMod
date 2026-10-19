@@ -30,7 +30,7 @@ events (`PlayerJoined`, `PlayerLeft`) are delivered on the same bus.
    }
    dependencies {
        compileOnly("net.ofatech:hytaletemplate:0.1.0")
-       vineMod("net.ofatech:hytaletemplate:0.1.0") // run it in your dev server
+       vineImplementation("net.ofatech:hytaletemplate:0.1.0") // run it in your dev server (not vineMod: see docs/platforms.md)
    }
    ```
 
