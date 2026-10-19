@@ -1,43 +1,100 @@
-# Hytale Java Plugin Architecture Template
+# Hytale Mod Template
 
-This repository is a **cloneable Hytale Java plugin architecture template**.
-It is intended to be copied and renamed for new plugin/mod projects.
+A template for Hytale server mods (plugins) with a layered architecture: your features are plain Java,
+and everything that touches Hytale, or another mod, lives in one translation module per system. When
+Hytale or a mod you integrate with changes, you fix one folder.
 
-## Project status
-
-This template is stable and intentionally minimal.
-There is no planned feature roadmap right now, but issues and PRs are welcome.
-
-## What this template is
-
-- A starter project with a **DDD-inspired folder structure** adapted for Java/Hytale.
-- A template that keeps the plugin entrypoint thin and separates concerns.
-- A reference for where to place public API contracts, domain code, services, and platform integration.
-
-## What this template is not
-
-- Not a shared runtime framework dependency.
-- Not a global cross-mod API registry.
-- Not a ServiceLoader-based integration framework.
+- Hytale server **0.7.2** (`>=0.7.2 <0.8.0`), Java 25, Gradle 9.8.1
+- Build tooling: [`com.azuredoom.hytale-tools`](https://github.com/AzureDoom/Hytale-Gradle-Plugin), the
+  same plugin as the community [plugin-template](https://github.com/HytaleModding/plugin-template)
+- Commands, event handlers, modules and tasks register themselves (`@AutoService`) and get their
+  dependencies through their constructor
+- A public API other mods can compile against, and an example integration with PlaceholderAPI
+- Architecture rules checked by ArchUnit on every build
 
 ## Quick start
 
-- Update metadata in `gradle.properties` (name, group, description, version, authors).
-- Rename `TemplatePlugin` and its package, then update `plugin_main` in `gradle.properties`.
-- Remove or replace the example command/event classes once you have your own.
-- Follow the [Rename Guide](docs/rename-guide.md) for a step-by-step checklist.
+1. Install JDK 25 and make sure `JAVA_HOME` points to it.
+2. Rename the template (see [docs/rename-guide.md](docs/rename-guide.md)): `gradle.properties` and the
+   Java package.
+3. Build and run:
 
-## Architecture summary
+```bash
+./gradlew build                  # compile, test, architecture rules, jar in build/libs
+./gradlew runServer              # local dev server with this mod (and its vineMod dependencies)
+./gradlew runServer -Ddebug=true -Dhotswap=true   # debugger + hot swap (JetBrains Runtime recommended)
+./gradlew setupHytaleDev         # decompiled server sources and assets for your IDE
+./gradlew hytaleDoctor           # show resolved versions and paths
+./gradlew updatePluginManifest   # regenerate src/main/resources/manifest.json from gradle.properties
+./gradlew spotlessApply          # format the code
+```
 
-- `TemplatePlugin` is the entrypoint and should stay thin.
-- `platform` contains Hytale-specific code (commands, events, adapters).
-- `core` contains domain, service, and infrastructure internals.
-- `api` is a placeholder for the public API surface of the mod you build from this template.
+The first `runServer` may ask you to sign in to Hytale to download assets. To use the assets of your
+installed game instead, pass `-PhytaleHomeOverride=<path to Assets.zip>` (on Windows:
+`%APPDATA%\Hytale\install\release\package\game\latest\Assets.zip`). Join with the game client at
+`localhost`.
+
+## Layout
+
+```
+src/main/java/net/ofatech/hytaletemplate/
+├── Main.java            entry point Hytale loads; only delegates to ModRuntime
+├── api/                 what other mods use (interfaces)
+├── domain/              models, Result/Error, events and ports (interfaces for everything external)
+├── application/         your features: commands, event handlers, modules, tasks; the runtime
+└── infrastructure/
+    ├── system/          JDK implementations (clock)
+    ├── persistence/     storage (player data as JSON)
+    └── platforms/
+        ├── hytale/          Hytale → our ports   (the only place that knows Hytale)
+        └── placeholderapi/  PlaceholderAPI ↔ our ports
+```
+
+## Writing a feature
+
+```java
+@AutoService(ModCommand.class)
+public final class GreetCommand implements ModCommand {
+
+    private final GreetingService greetings;
+
+    public GreetCommand(GreetingService greetings) { // injected
+        this.greetings = greetings;
+    }
+
+    @Override
+    public CommandSpec spec() {
+        return CommandSpec.named("greet").arg("player", ArgType.STRING, "Who to greet").requirePlayer();
+    }
+
+    @Override
+    public Result<Reply> execute(CommandContext context) {
+        return greetings.greet(context.sender().player().orElseThrow(), context.string("player"))
+                .map(greeting -> Reply.of("You greeted " + greeting.target().name() + "."));
+    }
+}
+```
+
+No list to edit and no Hytale import. See [docs/components.md](docs/components.md).
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
-- [Folder Structure](docs/folder-structure.md)
-- [Rename Guide](docs/rename-guide.md)
-- [API Folder Guide](docs/api-folder.md)
-- [Examples](docs/examples.md)
+| Document | Contents |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Layers, rules, lifecycle, why |
+| [docs/components.md](docs/components.md) | Commands, event handlers, modules, tasks, injection |
+| [docs/platforms.md](docs/platforms.md) | Translating new Hytale features; integrating another mod |
+| [docs/api.md](docs/api.md) | Using this mod's API from another mod; publishing |
+| [docs/examples.md](docs/examples.md) | The example features shipped with the template |
+| [docs/rename-guide.md](docs/rename-guide.md) | Turning the template into your mod |
+| [docs/IMPROVEMENT-PLAN.md](docs/IMPROVEMENT-PLAN.md) | The plan this structure came from |
+
+## Releasing
+
+`.github/workflows/release.yml` is commented out until the first release; uncomment it to enable.
+Then push a tag `vX.Y.Z`. The release workflow builds with `-Pstrict`, publishes the jar, sources and
+javadoc to GitHub Packages, and attaches them to a GitHub Release.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

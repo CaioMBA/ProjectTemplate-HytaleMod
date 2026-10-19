@@ -1,34 +1,25 @@
-# Rename Guide
+# Rename guide
 
-Follow this checklist to clone and rename the template cleanly.
+Turning the template into your own mod:
 
-## 1) Update metadata
-
-Edit `gradle.properties` and set:
-
-- `plugin_group`
-- `plugin_name`
-- `plugin_version`
-- `plugin_description`
-- `plugin_author_names` / `plugin_author_emails` / `plugin_author_urls`
-- `plugin_website`
-- `plugin_main`
-
-`plugin_main` should point to your new entrypoint class.
-
-## 2) Rename packages and entrypoint
-
-- Rename the Java package from `net.ofatech.hytaletemplate` to your own.
-- Rename `TemplatePlugin` to your mod/plugin name.
-- Update references in `plugin_main` and any imports.
-
-## 3) Update visible labels
-
-- Update `README.md` to match your project name and description.
-- Replace `TemplateAPI` and the example command/event once you have your own.
-
-## 4) Sanity check
-
-- Ensure all imports compile after the rename.
-- Keep the plugin entrypoint thin and push logic into `core` and `platform`.
-
+1. **`gradle.properties`**
+   - `group`: your reverse domain, for example `com.example`
+   - `manifest_group`: shown in the manifest; other mods depend on `<manifest_group>:<mod_id>`
+   - `mod_id`, `mod_name`: no spaces
+   - `main_class`: `<your package>.Main`
+   - `mod_author` (`Name|Email|Url`, comma separated), `mod_description`, `mod_url`, `mod_license`
+   - `github_repository`: `owner/repo` for GitHub Packages
+   - `manifest_opt_dependencies`: remove `HelpChat:PlaceholderAPI` if you drop that platform
+2. **Java package.** Move `src/main/java/net/ofatech/hytaletemplate` and
+   `src/test/java/net/ofatech/hytaletemplate` to your package, and replace
+   `net.ofatech.hytaletemplate` everywhere, including `ArchitectureTest.ROOT`.
+3. **API names.** Rename `TemplateApi`, `TemplateApiProvider`, `TemplateApiService` and
+   `TemplateEvents` to match your mod. Reset `TemplateApi.VERSION` to `1.0.0`.
+4. **Manifest.** Run `./gradlew updatePluginManifest` to regenerate
+   `src/main/resources/manifest.json`. Do not edit it by hand.
+5. **Icon.** Replace `src/main/resources/Common/UI/Custom/net_hytaletemplate.png`.
+6. **PlaceholderAPI expansion.** Change the identifier in `GreetingExpansion.getIdentifier()`, or
+   delete `platforms/placeholderapi/` together with its `compileOnly` dependency and
+   architecture rule.
+7. **Project files.** Update `LICENSE`, `SECURITY.md` and `README.md`.
+8. Run `./gradlew build` and `./gradlew runServer`.

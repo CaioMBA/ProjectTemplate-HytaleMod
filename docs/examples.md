@@ -1,18 +1,32 @@
-# Examples
+# Examples shipped with the template
 
-The template ships with minimal examples to show the registration flow.
+Each one shows one kind of component. Delete what you do not need; `ModRuntimeTest` and the
+architecture tests tell you if something still depends on it.
 
-## ExampleCommand
+| File | Kind | What it shows |
+|---|---|---|
+| `application/greeting/GreetingService.java` | service + API | `Result` errors, events, ports, capabilities, `@AutoService(GreetingApi.class)` |
+| `application/greeting/GreetCommand.java` | `ModCommand` | `/greet <player>`: argument, permission, player-only, `Result` → reply |
+| `application/greeting/WelcomeOnJoin.java` | `ModEventHandler` | welcome message on `PlayerJoined`, controlled by `Settings.json` |
+| `application/placeholders/PlaceholdersModule.java` | `FeatureModule` | checks a capability in `start()` |
+| `application/persistence/PlayerDataFlushTask.java` | `ModTask` | saves player data every 5 minutes and at shutdown |
+| `application/runtime/TemplateApiService.java` | API entry | implements `TemplateApi` from the services |
+| `infrastructure/platforms/placeholderapi/` | `ModPlatform` | inbound `Placeholders`, outbound `%hytaletemplate_*%` |
 
-`ExampleCommand` extends the Hytale command base class and implements `IModCommand`.
-The `register` method registers itself with the plugin command registry.
+## Trying it
 
-## ExampleEvent
+1. `./gradlew runServer` and join `localhost`.
+2. You get `Welcome to the server, <name>!`.
+3. With a second player online: `/greet <name>`. Unknown names, yourself or an empty name give red
+   errors.
+4. `Settings.json` in the mod's data folder controls the texts:
 
-`ExampleEvent` implements `IModEvent` and registers a global listener for `PlayerReadyEvent`.
+```json
+{
+  "WelcomeEnabled": true,
+  "WelcomeMessage": "Welcome to the server, {player}!",
+  "GreetingFormat": "{sender} says hello to you, {target}!"
+}
+```
 
-## Removing examples
-
-Once you have real commands and events, delete the example classes and keep your own implementations under `platform`.
-The automatic scanner will pick them up as long as they are concrete classes with no-argument constructors.
-
+The permission for `/greet` is `<base permission>.greet`; operators have it. Grant it with `/perm`.

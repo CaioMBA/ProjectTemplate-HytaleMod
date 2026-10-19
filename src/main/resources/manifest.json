@@ -1,8 +1,8 @@
 {
-    "Group": "dev.ofatech",
-    "Name": "ProjectTemplateHytaleMod",
-    "Version": "0.0.1",
-    "Description": "A template for Hytale mods using the Hytale Gradle plugin.",
+    "Group": "OFATech",
+    "Name": "HytaleTemplate",
+    "Version": "0.1.0",
+    "Description": "A template for Hytale mods with a layered, platform-isolated architecture.",
     "Authors": [
         {
             "Name": "CaioMBA",
@@ -12,9 +12,16 @@
     ],
     "Website": "https://github.com/CaioMBA/ProjectTemplate-HytaleMod",
     "DisabledByDefault": false,
-    "IncludesAssetPack": false,
-    "Dependencies": {},
-    "OptionalDependencies": {},
-    "ServerVersion": "*",
-    "Main": "net.ofatech.hytaletemplate.TemplatePlugin"
+    "IncludesAssetPack": true,
+    "Dependencies": {
+        "Hytale:AssetModule": "*"
+    },
+    "OptionalDependencies": {
+        "HelpChat:PlaceholderAPI": "*"
+    },
+    "ServerVersion": ">=0.7.2 <0.8.0",
+    "Main": "net.ofatech.hytaletemplate.Main",
+    "UpdateChecker": {
+        "CurseForge": ""
+    }
 }

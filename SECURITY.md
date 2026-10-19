@@ -1,10 +1,10 @@
 # Security
 
-Please report security issues privately.
+Please report security issues privately, not in public issues.
 
 ## Reporting
-- Email: security@example.com
-- Include steps to reproduce and impact details.
+- Use GitHub's private vulnerability reporting:
+  https://github.com/CaioMBA/ProjectTemplate-HytaleMod/security/advisories/new
+- Include steps to reproduce, the affected version and the impact.
 
-We will respond with next steps and a timeline when possible.
-
+We will reply with next steps and a timeline when possible.
