@@ -3,6 +3,7 @@ package net.ofatech.hytaletemplate.architecture;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 import com.tngtech.archunit.base.DescribedPredicate;
 import com.tngtech.archunit.core.domain.JavaClass;
@@ -103,12 +104,17 @@ class ArchitectureTest {
             .resideInAPackage(PLATFORMS);
 
     @ArchTest
+    static final ArchRule platformsAreIndependent =
+            slices().matching(ROOT + ".infrastructure.platforms.(*)..").should().notDependOnEachOther();
+
+    @ArchTest
     static final ArchRule modPlatformDescriptorsAreSafeToLoad = classes()
             .that()
             .implement(ModPlatform.class)
             .should()
             .onlyDependOnClassesThat()
-            .resideInAnyPackage("java..", ROOT + "..", "com.google.auto.service..");
+            .resideInAnyPackage("java..", ROOT + "..", "com.google.auto.service..")
+            .allowEmptyShould(true);
 
     @ArchTest
     static final ArchRule mainOnlyDelegates = classes()

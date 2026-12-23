@@ -41,5 +41,25 @@ class JsonPlayerDataStoreTest {
 
         assertThat(store.get(player, "key")).isEmpty();
         assertThat(log.contains("Could not read player data")).isTrue();
+        assertThat(file).doesNotExist();
+        try (var files = Files.list(folder)) {
+            assertThat(files)
+                    .singleElement()
+                    .satisfies(broken -> assertThat(broken).hasContent("{ not json"));
+        }
+    }
+
+    @Test
+    void neverWritesOverAFileItCouldNotOpen() throws Exception {
+        Path file = folder.resolve("players.json");
+        Files.createDirectory(file);
+        RecordingLog log = new RecordingLog();
+
+        JsonPlayerDataStore store = new JsonPlayerDataStore(file, log);
+        store.put(player, "key", "value");
+        store.flush();
+
+        assertThat(file).isDirectory();
+        assertThat(log.contains("was not saved")).isTrue();
     }
 }

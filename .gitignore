@@ -11,6 +11,7 @@ src/main/resources/Settings.json
 src/main/resources/Settings.json.bak
 src/main/resources/players.json
 src/main/resources/players.json.tmp
+src/main/resources/*.broken-*
 
 ### IntelliJ IDEA ###
 .idea/

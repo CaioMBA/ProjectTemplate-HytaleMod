@@ -4,7 +4,7 @@ A template for Hytale server mods (plugins) with a layered architecture: your fe
 and everything that touches Hytale, or another mod, lives in one translation module per system. When
 Hytale or a mod you integrate with changes, you fix one folder.
 
-- Hytale server **0.7.2** (`>=0.7.2 <0.8.0`), Java 25, Gradle 9.8.1
+- Hytale server **0.8.3** (`>=0.8.0 <0.9.0`), Java 25, Gradle 9.8.1
 - Build tooling: [`com.azuredoom.hytale-tools`](https://github.com/AzureDoom/Hytale-Gradle-Plugin), the
   same plugin as the community [plugin-template](https://github.com/HytaleModding/plugin-template)
 - Commands, event handlers, modules and tasks register themselves (`@AutoService`) and get their
@@ -96,9 +96,13 @@ No list to edit and no Hytale import. See [docs/components.md](docs/components.m
 
 ## Releasing
 
-`.github/workflows/release.yml` is commented out until the first release; uncomment it to enable.
-Then push a tag `vX.Y.Z`. The release workflow builds with `-Pstrict`, publishes the jar, sources and
-javadoc to GitHub Packages, and attaches them to a GitHub Release.
+1. Set `version` in `gradle.properties` and run `./gradlew updatePluginManifest`.
+2. Add a `## X.Y.Z` section to `CHANGELOG.md`; it becomes the release notes.
+3. Push the tag `vX.Y.Z`.
+
+`.github/workflows/release.yml` checks that the tag matches the version, builds with `-Pstrict`,
+publishes the jar, sources and javadoc to GitHub Packages, and attaches the mod jar to a GitHub
+Release. Versions below 1.0.0 are marked as pre-releases.
 
 ## License
 

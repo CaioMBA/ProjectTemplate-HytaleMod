@@ -86,14 +86,24 @@ tasks.withType<Javadoc>().configureEach {
 
 // runServer links run/mods/<Group>_<Name> (the plugin's data folder) to src/main/resources,
 // so runtime files written there must never be packaged.
-val runtimeDataFiles = listOf("Settings.json", "Settings.json.bak", "players.json", "players.json.tmp")
+val runtimeDataFiles = listOf("Settings.json", "Settings.json.bak", "players.json", "players.json.tmp", "*.broken-*")
 
 tasks.processResources {
     exclude(runtimeDataFiles)
 }
 
+tasks.named<Jar>("sourcesJar") {
+    exclude(runtimeDataFiles)
+}
+
 tasks.test {
     useJUnitPlatform()
+}
+
+// The run directory holds the server's log lock files (run/logs/*.lck), which Windows will not let Gradle
+// hash while a server runs or after one crashed.
+tasks.matching { it.name == "prepareRunServer" }.configureEach {
+    doNotTrackState("The run directory contains locked server log files")
 }
 
 tasks.named<Jar>("jar") {
@@ -105,7 +115,10 @@ publishing {
     publications {
         create<MavenPublication>("mod") {
             artifactId = prop("mod_id").lowercase()
-            from(components["java"])
+            // Only the jars: the Hytale tooling adds a dev-only runtime dependency that mods must not inherit.
+            artifact(tasks.named("jar"))
+            artifact(tasks.named("sourcesJar"))
+            artifact(tasks.named("javadocJar"))
             pom {
                 name.set(prop("mod_name"))
                 description.set(prop("mod_description"))

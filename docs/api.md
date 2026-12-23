@@ -73,5 +73,5 @@ events (`PlayerJoined`, `PlayerLeft`) are delivered on the same bus.
 artifact id is `mod_id` in lower case. Set `github_repository` in `gradle.properties` to your
 `owner/repo`.
 
-`.github/workflows/release.yml` is commented out for now. Once uncommented, a `vX.Y.Z` tag runs
-`./gradlew publish` to GitHub Packages and attaches the jars to a GitHub Release.
+Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`, which publishes to GitHub Packages and
+attaches the mod jar to a GitHub Release (see "Releasing" in the README).

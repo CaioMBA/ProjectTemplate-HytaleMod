@@ -13,8 +13,8 @@ Turning the template into your own mod:
 2. **Java package.** Move `src/main/java/net/ofatech/hytaletemplate` and
    `src/test/java/net/ofatech/hytaletemplate` to your package, and replace
    `net.ofatech.hytaletemplate` everywhere, including `ArchitectureTest.ROOT`.
-3. **API names.** Rename `TemplateApi`, `TemplateApiProvider`, `TemplateApiService` and
-   `TemplateEvents` to match your mod. Reset `TemplateApi.VERSION` to `1.0.0`.
+3. **Class names.** Rename `TemplateApi`, `TemplateApiProvider`, `TemplateApiService`,
+   `TemplateEvents` and `TemplateConfig` to match your mod. Reset `TemplateApi.VERSION` to `1.0.0`.
 4. **Manifest.** Run `./gradlew updatePluginManifest` to regenerate
    `src/main/resources/manifest.json`. Do not edit it by hand.
 5. **Icon.** Replace `src/main/resources/Common/UI/Custom/net_hytaletemplate.png`.
@@ -24,5 +24,6 @@ Turning the template into your own mod:
 7. **Examples.** Delete the greeting feature (`application/greeting/`, `GreetingApi`, the greeting
    events and `GreetingServiceTest`) once you have your own; the tests show what still depends on it.
 8. **Project files.** Update `LICENSE`, `SECURITY.md`, `README.md`, `CHANGELOG.md`, and the
-   repository URL and coordinates in `docs/api.md`.
+   repository URL and coordinates in `docs/api.md`. Delete `docs/IMPROVEMENT-PLAN.md`; it is about the
+   template itself.
 9. Run `./gradlew build` and `./gradlew runServer`.
